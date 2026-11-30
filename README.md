@@ -14,7 +14,7 @@ Chaque fichier se copie en un clic, chaque ligne est expliquée, avec les captur
   ```
 
   puis ouvrir http://localhost:8765 (Ctrl + C dans le terminal pour arrêter).
-- **En ligne** : avec GitHub Pages (voir plus bas), à l'adresse `https://<votre-pseudo>.github.io/<nom-du-depot>/`.
+- **En ligne** : https://massaly2609.github.io/codelab-spring-boot-uasz/ (GitHub Pages, voir plus bas).
 - Seules les polices viennent d'internet ; hors ligne, le navigateur prend des polices de remplacement.
 
 ## Le mettre en ligne avec GitHub Pages
