@@ -412,12 +412,16 @@ def main():
     template = io.open(os.path.join(ICI, "guide.html"), encoding="utf-8").read()
     page = build(template)
 
-    # captures
+    # captures : la version annotée (cadres, numéros) si elle existe, sinon l'originale
     dst = os.path.join(SITE, "captures")
     os.makedirs(dst, exist_ok=True)
+    annotees = os.path.join(CAPTURES_SRC, "annotees")
     for f in os.listdir(CAPTURES_SRC):
         if f.lower().endswith(".jpg"):
-            shutil.copy2(os.path.join(CAPTURES_SRC, f), os.path.join(dst, f))
+            source = os.path.join(annotees, f)
+            if not os.path.isfile(source):
+                source = os.path.join(CAPTURES_SRC, f)
+            shutil.copy2(source, os.path.join(dst, f))
 
     fin_tete = page.index("</style>") + len("</style>")
     complet = ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
